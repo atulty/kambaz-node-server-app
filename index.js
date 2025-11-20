@@ -17,7 +17,10 @@ const app = express();
 app.use(
   cors({
     credentials: true, // support cookies
-    origin: process.env.CLIENT_URL || "http://localhost:3001" || "http://localhost:3000",
+    origin:
+      process.env.CLIENT_URL ||
+      "http://localhost:3000" ||
+      "http://localhost:3001",
     // restrict cross origin resource sharing to react app
   })
 );
@@ -33,11 +36,10 @@ const sessionOptions = {
   cookie: {
     secure: false, // MUST be false for HTTP (localhost)
     httpOnly: true,
-    sameSite: 'lax', // Changed from 'none' to 'lax' for localhost
-    maxAge: 24 * 60 * 60 * 1000 // 24 hours
-  }
+    sameSite: "lax", // Changed from 'none' to 'lax' for localhost
+    maxAge: 24 * 60 * 60 * 1000, // 24 hours
+  },
 };
-
 
 app.use(session(sessionOptions));
 
